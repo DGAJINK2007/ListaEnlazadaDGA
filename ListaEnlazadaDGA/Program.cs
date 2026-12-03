@@ -70,10 +70,22 @@ internal class Program
                     case 6:
                         {
                             int cantidad = LeerEntero("Cuantos numeros: ");
-                            int minimo = Leerentero("Minimo: ");
+                            int minimo = LeerEntero("Minimo: ");
                             int maximo = LeerEntero("Maximo: ");
                             lista.Llenar(cantidad, minimo, maximo);
                             Console.WriteLine("Lista llenada");
+                            break;
+                        }
+                    case 7:
+                        {
+                            MiListaEnlazada pares = lista.ObtenerPares();
+                            Console.WriteLine(pares);
+                            break;
+                        }
+                    case 8:
+                        {
+                            MiListaEnlazada primos = lista.ObtenerPrimos();
+                            Console.WriteLine(primos);
                             break;
                         }
                     case 15:
