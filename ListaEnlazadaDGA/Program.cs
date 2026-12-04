@@ -151,6 +151,48 @@ internal class Program
                             MostrarTiempo(reloj);
                             break;
                         }
+                    case 12:
+                        {
+                            Console.WriteLine("Antes: ");
+                            MostrarSiEsChica();
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            lista.OrdenamientoBurbuja();
+                            reloj.Stop();
+
+                            Console.WriteLine("Después: ");
+                            MostrarSiEsChica();
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 13:
+                        {
+                            Console.WriteLine("Antes: ");
+                            MostrarSiEsChica();
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            lista.OrdenamientoSeleccion();
+                            reloj.Stop();
+
+                            Console.WriteLine("Después: ");
+                            MostrarSiEsChica();
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 14:
+                        {
+                            Console.WriteLine("Antes: ");
+                            MostrarSiEsChica();
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            lista.OrdenamientoInsercion();
+                            reloj.Stop();
+
+                            Console.WriteLine("Después: ");
+                            MostrarSiEsChica();
+                            MostrarTiempo(reloj);
+                            break;
+                        }
                     case 15:
                         Console.WriteLine("Saliendo del programa...");
                         break;
@@ -213,5 +255,18 @@ internal class Program
 
         Console.WriteLine("Tiempo: " + minutos + " min, " + segundos + " s, " + milisegundos + " ms, " + nanosegundos + " ns");
         Console.WriteLine("Tiempo total en nanosegundos: " + total + " ns");
+    }
+
+    static void MostrarSiEsChica()
+    {
+        if (lista.Cantidad <= 100)
+        {
+            Console.WriteLine(lista);
+
+        }
+        else
+        {
+            Console.WriteLine("(Lista de: " + lista.Cantidad + " elementos, no se muestra)");
+        }
     }
 }

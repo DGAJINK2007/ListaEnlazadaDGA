@@ -121,7 +121,7 @@ namespace ListaEnlazadaDGA.Logica
 
             while (actual != null)
             {
-                if(actual.Dato == valor)
+                if (actual.Dato == valor)
                 {
                     EliminarPosicion(posicion);
                     return true;
@@ -237,6 +237,8 @@ namespace ListaEnlazadaDGA.Logica
             return primos;
         }
 
+
+        //Metodo de busqueda secuencial
         public int BusquedaSecuencial(int valor)
         {
             Nodo actual = _inicio;
@@ -253,13 +255,13 @@ namespace ListaEnlazadaDGA.Logica
             return -1; // Valor no encontrado
         }
 
-
+        //metodo de busqqueda secuencial mejorada
         public int BusquedaSecuencialMejorada(int valor, out int comparaciones)
         {
             Nodo actual = _inicio;
             int posicion = 0;
             comparaciones = 0;
-            
+
             while (actual != null)
             {
                 comparaciones++;
@@ -273,6 +275,8 @@ namespace ListaEnlazadaDGA.Logica
             return -1;
         }
 
+
+        //Metodo para buscar todos los elementos que coincidan con un valor
         public MiListaEnlazada BuscarTodos(int valor)
         {
             MiListaEnlazada encontrados = new MiListaEnlazada();
@@ -288,6 +292,100 @@ namespace ListaEnlazadaDGA.Logica
                 posicion++;
             }
             return encontrados;
+        }
+
+        //Metodo Burbuja
+        public void OrdenamientoBurbuja()
+        {
+            if (_cantidad < 2)
+            {
+                return;
+            }
+
+            for (int i = 0; i < _cantidad - 1; i++)
+            {
+                Nodo actual = _inicio;
+                for (int j = 0; j < _cantidad -1 -i; j++)
+                {
+                    if (actual.Dato > actual.Siguiente.Dato)
+                    {
+                        int aux = actual.Dato;
+                        actual.Dato = actual.Siguiente.Dato;
+                        actual.Siguiente.Dato = aux;
+                    }
+                    actual = actual.Siguiente;
+                }
+            }
+        }
+
+        //Metodo de ordenamiento por seleccion
+        public void OrdenamientoSeleccion()
+        {
+            Nodo i = _inicio;
+
+            while (i != null && i.Siguiente != null)
+            {
+                Nodo minimo = i;
+                Nodo j = i.Siguiente;
+
+                while (j != null)
+                {
+                    if (j.Dato < minimo.Dato)
+                    {
+                        minimo = j;
+                    }
+                    j = j.Siguiente;
+                }
+                
+                int aux = i.Dato;
+                i.Dato = minimo.Dato;
+                minimo.Dato = aux;
+
+                i = i.Siguiente;
+            }
+        }
+
+        //Metodo de ordenamiento por insercion
+        public void OrdenamientoInsercion()
+        {
+            if (_cantidad < 2)
+            {
+                return;
+            }
+
+            Nodo ordenado = null;
+            Nodo actual = _inicio;
+
+            while (actual != null)
+            {
+                Nodo siguiente = actual.Siguiente;
+                if (ordenado == null || actual.Dato < ordenado.Dato)
+                {
+                    actual.Siguiente = ordenado;
+                    ordenado = actual;
+                }
+                else
+                {
+                    Nodo temp = ordenado;
+                    while (temp.Siguiente != null && temp.Siguiente.Dato < actual.Dato)
+                    {
+                        temp = temp.Siguiente;
+                    }
+                    actual.Siguiente = temp.Siguiente;
+                    temp.Siguiente = actual;
+                }
+                actual = siguiente;
+            }
+
+            _inicio = ordenado;
+
+            //volver a encontar el ultimo nodo
+            Nodo ultimo = _inicio;
+            while (ultimo.Siguiente != null)
+            {
+                ultimo = ultimo.Siguiente;
+            }
+            _fin = ultimo;
         }
     }
 }
