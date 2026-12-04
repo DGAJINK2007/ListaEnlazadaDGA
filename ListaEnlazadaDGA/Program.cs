@@ -221,14 +221,14 @@ internal class Program
         Console.WriteLine("4. Cambiar");
         Console.WriteLine("5. Mostrar");
         Console.WriteLine("6. LLenar aleatoriamente");
-        Console.WriteLine("7. Mostrar");
-        Console.WriteLine("8. Mostrar");
-        Console.WriteLine("9. Mostrar");
-        Console.WriteLine("10. Mostrar");
-        Console.WriteLine("11. Mostrar");
-        Console.WriteLine("12. Mostrar");
-        Console.WriteLine("13. Mostrar");
-        Console.WriteLine("14. Mostrar");
+        Console.WriteLine("7. Obtener Pares");
+        Console.WriteLine("8. Obtener Primos");
+        Console.WriteLine("9. Busqueda Secuencial");
+        Console.WriteLine("10. Busqueda Mejorada");
+        Console.WriteLine("11. Buscar Todos");
+        Console.WriteLine("12. Ordenamiento Burbuja");
+        Console.WriteLine("13. Ordenamiento Selección");
+        Console.WriteLine("14. Ordenamiento Inserción");
         Console.WriteLine("15. Salir");
     }
 

@@ -166,6 +166,7 @@ namespace ListaEnlazadaDGA.Logica
             StringBuilder salida = new StringBuilder();
             Nodo actual = _inicio;
             int contador = 0;
+
             while (actual != null)
             {
                 salida.Append(actual.Dato + "\t");
@@ -176,6 +177,7 @@ namespace ListaEnlazadaDGA.Logica
                     contador = 0;
                     salida.Append("\n");
                 }
+                actual = actual.Siguiente;
             }
             return salida.ToString();
         }
