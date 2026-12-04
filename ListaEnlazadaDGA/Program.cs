@@ -94,6 +94,7 @@ internal class Program
                             int valor = LeerEntero("Valor a buscar: ");
 
                             Stopwatch reloj = Stopwatch.StartNew();
+                            int posicion = lista.BusquedaSecuencial(valor);
                             reloj.Stop();
 
                             if (posicion == -1)
@@ -131,7 +132,8 @@ internal class Program
                     case 11:
                         {
                             int valor = LeerEntero("Valor a buscar: ");
-                            
+                            int comparaciones;
+
                             Stopwatch reloj = Stopwatch.StartNew();
                             MiListaEnlazada posiciones = lista.BuscarTodos(valor);
                             reloj.Stop();

@@ -56,7 +56,7 @@ namespace ListaEnlazadaDGA.Logica
                 return;
             }
 
-            Nodo nuevo = neww Nodo(numero);
+            Nodo nuevo = new Nodo(numero);
 
             if (posicion == 0)
             {
@@ -254,7 +254,7 @@ namespace ListaEnlazadaDGA.Logica
         }
 
 
-        public int BusquedaSecuencialMejorada(int valor)
+        public int BusquedaSecuencialMejorada(int valor, out int comparaciones)
         {
             Nodo actual = _inicio;
             int posicion = 0;
