@@ -1,4 +1,5 @@
 ﻿using ListaEnlazadaDGA.Logica;
+using System.Diagnostics;
 
 internal class Program
 {
@@ -88,6 +89,66 @@ internal class Program
                             Console.WriteLine(primos);
                             break;
                         }
+                    case 9:
+                        {
+                            int valor = LeerEntero("Valor a buscar: ");
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            reloj.Stop();
+
+                            if (posicion == -1)
+                            {
+                                Console.WriteLine("Valor no encontrado");
+
+                            }
+                            else
+                            {
+                                Console.WriteLine("Valor encontrado en la posicion: " + posicion);
+                            }
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 10:
+                        {
+                            int valor = LeerEntero("Valor a buscar: ");
+                            int comparaciones;
+
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            int posicion = lista.BusquedaSecuencialMejorada(valor, out comparaciones);
+                            reloj.Stop();
+
+                            if (posicion == -1)
+                            {
+                                Console.WriteLine("Valor no encontrado");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Valor encontrado en la posicion: " + posicion);
+                            }
+                            MostrarTiempo(reloj);
+                            break;
+                        }
+                    case 11:
+                        {
+                            int valor = LeerEntero("Valor a buscar: ");
+                            
+                            Stopwatch reloj = Stopwatch.StartNew();
+                            MiListaEnlazada posiciones = lista.BuscarTodos(valor);
+                            reloj.Stop();
+
+                            if (posiciones.EstaVacia)
+                            {
+                                Console.WriteLine("Valor no encontrado");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Veces encontrado: " + posiciones.Cantidad);
+                                Console.WriteLine("Posiciones:");
+                                Console.WriteLine(posiciones);
+                            }
+                            MostrarTiempo(reloj);
+                            break;
+                        }
                     case 15:
                         Console.WriteLine("Saliendo del programa...");
                         break;
@@ -136,5 +197,19 @@ internal class Program
             Console.WriteLine("Entrada inválida. Intente nuevamente.");
         }
         return numero;
+    }
+
+    static void MostrarTiempo(Stopwatch reloj)
+    {
+        double nanosTotales = reloj.ElapsedTicks * (1000000000.0 / Stopwatch.Frequency);
+
+        long total = (long)nanosTotales;
+        long minutos = total / 60000000000;
+        long segundos = (total / 1000000000) % 60;
+        long milisegundos = (total / 1000000) % 1000;
+        long nanosegundos = total % 1000000;
+
+        Console.WriteLine("Tiempo: " + minutos + " min, " + segundos + " s, " + milisegundos + " ms, " + nanosegundos + " ns");
+        Console.WriteLine("Tiempo total en nanosegundos: " + total + " ns");
     }
 }

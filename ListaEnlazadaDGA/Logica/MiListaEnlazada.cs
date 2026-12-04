@@ -236,5 +236,58 @@ namespace ListaEnlazadaDGA.Logica
             }
             return primos;
         }
+
+        public int BusquedaSecuencial(int valor)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    return posicion;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1; // Valor no encontrado
+        }
+
+
+        public int BusquedaSecuencialMejorada(int valor)
+        {
+            Nodo actual = _inicio;
+            int posicion = 0;
+            comparaciones = 0;
+            
+            while (actual != null)
+            {
+                comparaciones++;
+                if (actual.Dato == valor)
+                {
+                    return posicion;
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return -1;
+        }
+
+        public MiListaEnlazada BuscarTodos(int valor)
+        {
+            MiListaEnlazada encontrados = new MiListaEnlazada();
+            Nodo actual = _inicio;
+            int posicion = 0;
+            while (actual != null)
+            {
+                if (actual.Dato == valor)
+                {
+                    encontrados.Agregar(actual.Dato);
+                }
+                actual = actual.Siguiente;
+                posicion++;
+            }
+            return encontrados;
+        }
     }
 }
